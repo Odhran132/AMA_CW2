@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Background for the search boxes: light fill, thin border, small rounded corners -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/surface" />
+    <stroke
+        android:width="@dimen/divider"
+        android:color="@color/ink_muted" />
+    <corners android:radius="@dimen/corner_small" />
+</shape>

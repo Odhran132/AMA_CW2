@@ -1,56 +1,67 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- No ScrollView: the ListView scrolls by itself. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp"
+    android:paddingStart="@dimen/page_margin"
+    android:paddingTop="@dimen/space_12"
+    android:paddingEnd="@dimen/page_margin"
+    android:paddingBottom="@dimen/space_20"
     tools:context=".MealsImagesScreen">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="8dp"
-        android:text="@string/title_meals_images"
-        android:textSize="22sp"
-        android:textStyle="bold" />
-
+    <!-- Header: back arrow + title -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/imagesBackBtn"
+            style="@style/Widget.Meal.BackButton"
+            android:contentDescription="@string/btn_back" />
+
+        <TextView
+            style="@style/Widget.Meal.ScreenTitle"
+            android:text="@string/title_meals_images" />
+    </LinearLayout>
+
+    <!-- Search row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_12"
+        android:gravity="center_vertical"
         android:orientation="horizontal">
 
         <EditText
             android:id="@+id/titleSearchInput"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
+            style="@style/Widget.Meal.Input"
             android:autofillHints=""
+            android:imeOptions="actionSearch|flagNoExtractUi"
             android:hint="@string/hint_meal_title"
-            android:imeOptions="actionSearch"
-            android:inputType="text"
-            android:maxLines="1"
-            android:minHeight="48dp" />
+            android:inputType="text" />
 
         <Button
             android:id="@+id/titleSearchBtn"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="@dimen/control_height"
+            android:layout_marginStart="@dimen/space_8"
             android:text="@string/btn_search" />
     </LinearLayout>
 
     <TextView
         android:id="@+id/imagesStatusTxt"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:textSize="16sp" />
+        style="@style/Widget.Meal.Status" />
 
+    <!-- List and image share the space left over -->
     <LinearLayout
         android:id="@+id/resultsContainer"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="@dimen/space_12"
         android:layout_weight="1"
         android:orientation="vertical">
 
@@ -59,21 +70,18 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
-            android:choiceMode="singleChoice" />
+            android:choiceMode="singleChoice"
+            android:divider="@color/line"
+            android:dividerHeight="@dimen/divider"
+            android:listSelector="@android:color/transparent" />
 
         <ImageView
             android:id="@+id/selectedMealImg"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="@dimen/space_12"
             android:layout_weight="1"
             android:contentDescription="@string/meal_image_desc"
             android:scaleType="fitCenter" />
     </LinearLayout>
-
-    <Button
-        android:id="@+id/imagesBackBtn"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/btn_back" />
 </LinearLayout>

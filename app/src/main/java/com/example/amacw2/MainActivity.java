@@ -2,6 +2,7 @@ package com.example.amacw2;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.view.View;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
@@ -13,8 +14,7 @@ import com.example.amacw2.data.MealDatabase;
 
 public class MainActivity extends AppCompatActivity
 {
-    Button mealByNameBtn, mealSearchBtn, mealsImagesBtn;
-
+    View mealByNameBtn, mealSearchBtn, mealsImagesBtn;
     private static final String TAG = "MainActivity";
 
     private MealDao mealDao;

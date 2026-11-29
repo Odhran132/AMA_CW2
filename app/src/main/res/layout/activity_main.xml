@@ -1,49 +1,127 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fillViewport="true"
     tools:context=".MainActivity">
 
-    <Button
-        android:id="@+id/mealByNameBtn"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="48dp"
-        android:layout_marginTop="256dp"
-        android:text="Search Meal by Name"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:orientation="vertical"
+        android:paddingStart="@dimen/page_margin"
+        android:paddingTop="@dimen/space_56"
+        android:paddingEnd="@dimen/page_margin"
+        android:paddingBottom="@dimen/space_32">
 
-    <Button
-        android:id="@+id/bMealsImagesBtn"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="23dp"
-        android:text="Browse Meals and Images"
-        app:layout_constraintStart_toStartOf="@+id/sMealSearchBtn"
-        app:layout_constraintTop_toBottomOf="@+id/sMealSearchBtn" />
+        <TextView
+            style="@style/Widget.Meal.Eyebrow"
+            android:text="@string/main_eyebrow" />
 
-    <Button
-        android:id="@+id/sMealSearchBtn"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="48dp"
-        android:layout_marginTop="37dp"
-        android:text="Search Saved Meals"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/mealByNameBtn" />
+        <TextView
+            style="@style/Widget.Meal.Display"
+            android:text="@string/main_title" />
 
-    <TextView
-        android:id="@+id/savedMealsTxt"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="53dp"
-        android:layout_marginEnd="54dp"
-        android:layout_marginBottom="56dp"
-        android:text="Saved Meals in Room: "
-        app:layout_constraintBottom_toTopOf="@+id/mealByNameBtn"
-        app:layout_constraintEnd_toEndOf="@+id/bMealsImagesBtn"
-        app:layout_constraintStart_toStartOf="parent" />
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <TextView
+            style="@style/Widget.Meal.Intro"
+            android:layout_marginEnd="@dimen/space_56"
+            android:text="@string/main_intro" />
+
+        <TextView
+            android:id="@+id/savedMealsTxt"
+            style="@style/Widget.Meal.Count"
+            android:text="@string/saved_meals_loading" />
+
+        <View
+            style="@style/Widget.Meal.Divider"
+            android:layout_marginTop="@dimen/space_32" />
+
+        <!-- 01: Task 2 -->
+        <LinearLayout
+            android:id="@+id/mealByNameBtn"
+            style="@style/Widget.Meal.MenuRow">
+
+            <TextView
+                style="@style/Widget.Meal.MenuNumber"
+                android:text="@string/menu_number_1" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Widget.Meal.MenuTitle"
+                    android:text="@string/menu_title_1" />
+
+                <TextView
+                    style="@style/Widget.Meal.MenuDesc"
+                    android:text="@string/menu_desc_1" />
+            </LinearLayout>
+
+            <ImageView style="@style/Widget.Meal.MenuChevron" />
+        </LinearLayout>
+
+        <View style="@style/Widget.Meal.Divider" />
+
+        <!-- 02: Task 3 -->
+        <LinearLayout
+            android:id="@+id/sMealSearchBtn"
+            style="@style/Widget.Meal.MenuRow">
+
+            <TextView
+                style="@style/Widget.Meal.MenuNumber"
+                android:text="@string/menu_number_2" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Widget.Meal.MenuTitle"
+                    android:text="@string/menu_title_2" />
+
+                <TextView
+                    style="@style/Widget.Meal.MenuDesc"
+                    android:text="@string/menu_desc_2" />
+            </LinearLayout>
+
+            <ImageView style="@style/Widget.Meal.MenuChevron" />
+        </LinearLayout>
+
+        <View style="@style/Widget.Meal.Divider" />
+
+        <!-- 03: Task 4 -->
+        <LinearLayout
+            android:id="@+id/bMealsImagesBtn"
+            style="@style/Widget.Meal.MenuRow">
+
+            <TextView
+                style="@style/Widget.Meal.MenuNumber"
+                android:text="@string/menu_number_3" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Widget.Meal.MenuTitle"
+                    android:text="@string/menu_title_3" />
+
+                <TextView
+                    style="@style/Widget.Meal.MenuDesc"
+                    android:text="@string/menu_desc_3" />
+            </LinearLayout>
+
+            <ImageView style="@style/Widget.Meal.MenuChevron" />
+        </LinearLayout>
+
+        <View style="@style/Widget.Meal.Divider" />
+    </LinearLayout>
+</ScrollView>

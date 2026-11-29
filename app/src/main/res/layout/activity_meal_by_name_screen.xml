@@ -9,79 +9,81 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:paddingStart="@dimen/page_margin"
+        android:paddingTop="@dimen/space_12"
+        android:paddingEnd="@dimen/page_margin"
+        android:paddingBottom="@dimen/space_32">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            android:text="@string/title_meal_by_name"
-            android:textSize="22sp"
-            android:textStyle="bold" />
-
+        <!-- Header: back arrow + title -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/nameBackBtn"
+                style="@style/Widget.Meal.BackButton"
+                android:contentDescription="@string/btn_back" />
+
+            <TextView
+                style="@style/Widget.Meal.ScreenTitle"
+                android:text="@string/title_meal_by_name" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/Widget.Meal.Intro"
+            android:layout_marginEnd="@dimen/space_32"
+            android:text="@string/intro_meal_by_name" />
+
+        <!-- Search row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_20"
+            android:gravity="center_vertical"
             android:orientation="horizontal">
 
             <EditText
                 android:id="@+id/mealNameInput"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
+                style="@style/Widget.Meal.Input"
                 android:autofillHints=""
+                android:imeOptions="actionSearch|flagNoExtractUi"
                 android:hint="@string/hint_meal_name"
-                android:imeOptions="actionSearch"
-                android:inputType="textCapWords"
-                android:maxLines="1"
-                android:minHeight="48dp" />
+                android:inputType="textCapWords" />
 
             <Button
                 android:id="@+id/searchNameBtn"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="@dimen/control_height"
+                android:layout_marginStart="@dimen/space_8"
                 android:text="@string/btn_search" />
         </LinearLayout>
 
         <TextView
             android:id="@+id/nameStatusTxt"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:textSize="16sp" />
+            style="@style/Widget.Meal.Status" />
 
         <ImageView
             android:id="@+id/nameMealImg"
             android:layout_width="match_parent"
-            android:layout_height="220dp"
-            android:layout_marginTop="12dp"
+            android:layout_height="@dimen/image_height"
+            android:layout_marginTop="@dimen/space_20"
             android:contentDescription="@string/meal_image_desc"
             android:scaleType="centerCrop"
             android:visibility="gone" />
 
         <TextView
             android:id="@+id/nameMealDetailsTxt"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:autoLink="web"
-            android:lineSpacingExtra="4dp"
-            android:textIsSelectable="true"
-            android:textSize="16sp" />
+            style="@style/Widget.Meal.Details" />
 
         <Button
             android:id="@+id/saveMealBtn"
+            style="@style/Widget.Meal.Button.Outlined"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="@dimen/space_20"
             android:text="@string/btn_save_meal"
             android:visibility="gone" />
-
-        <Button
-            android:id="@+id/nameBackBtn"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="@string/btn_back" />
     </LinearLayout>
 </ScrollView>

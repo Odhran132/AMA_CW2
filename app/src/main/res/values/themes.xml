@@ -1,9 +1,266 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.AMACW2" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<resources>
+
+
+    <style name="Base.Theme.AMACW2" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/paprika</item>
+        <item name="colorOnPrimary">@color/on_paprika</item>
+        <item name="colorPrimaryContainer">@color/paprika_tint</item>
+        <item name="colorOnPrimaryContainer">@color/paprika_dark</item>
+        <item name="colorSecondary">@color/ink</item>
+        <item name="colorOnSecondary">@color/surface</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/ink</item>
+        <item name="colorOnSurfaceVariant">@color/ink_muted</item>
+        <item name="colorOutline">@color/line</item>
+        <item name="colorError">@color/error</item>
+
+        <item name="android:colorBackground">@color/paper</item>
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:statusBarColor">@color/paper</item>
+        <item name="android:navigationBarColor">@color/paper</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+
+        <item name="android:textColorPrimary">@color/ink</item>
+        <item name="android:textColorSecondary">@color/ink_muted</item>
+        <item name="android:textColorLink">@color/paprika_dark</item>
+        <item name="android:fontFamily">sans-serif</item>
+
+        <item name="materialButtonStyle">@style/Widget.Meal.Button</item>
     </style>
 
     <style name="Theme.AMACW2" parent="Base.Theme.AMACW2" />
+
+
+    <!-- ===================== Shapes ===================== -->
+
+    <style name="ShapeAppearance.Meal.Control" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/corner_small</item>
+    </style>
+
+
+    <!-- ===================== Type scale ===================== -->
+
+    <style name="TextAppearance.Meal.Display" parent="">
+        <item name="android:fontFamily">serif</item>
+        <item name="android:textSize">@dimen/text_display</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+
+    <style name="TextAppearance.Meal.Title" parent="TextAppearance.Meal.Display">
+        <item name="android:textSize">@dimen/text_title</item>
+    </style>
+
+    <style name="TextAppearance.Meal.Number" parent="TextAppearance.Meal.Display">
+        <item name="android:textSize">@dimen/text_number</item>
+        <item name="android:textColor">@color/paprika</item>
+    </style>
+
+    <style name="TextAppearance.Meal.Item" parent="">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">@dimen/text_item</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <style name="TextAppearance.Meal.Body" parent="">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <style name="TextAppearance.Meal.Caption" parent="TextAppearance.Meal.Body">
+        <item name="android:textSize">@dimen/text_caption</item>
+        <item name="android:textColor">@color/ink_muted</item>
+    </style>
+
+    <style name="TextAppearance.Meal.Count" parent="TextAppearance.Meal.Caption">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/paprika_dark</item>
+    </style>
+
+    <style name="TextAppearance.Meal.Eyebrow" parent="">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">@dimen/text_eyebrow</item>
+        <item name="android:textColor">@color/paprika_dark</item>
+        <item name="android:letterSpacing">0.12</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+
+    <style name="TextAppearance.Meal.Button" parent="">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">@dimen/text_button</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+
+    <!-- ===================== Buttons and inputs ===================== -->
+
+    <style name="Widget.Meal.Button" parent="Widget.Material3.Button">
+        <item name="shapeAppearance">@style/ShapeAppearance.Meal.Control</item>
+        <item name="android:textAppearance">@style/TextAppearance.Meal.Button</item>
+        <item name="android:minHeight">@dimen/control_height</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">@dimen/space_20</item>
+        <item name="android:paddingEnd">@dimen/space_20</item>
+    </style>
+
+    <style name="Widget.Meal.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="shapeAppearance">@style/ShapeAppearance.Meal.Control</item>
+        <item name="android:textAppearance">@style/TextAppearance.Meal.Button</item>
+        <item name="android:minHeight">@dimen/control_height</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="strokeColor">@color/ink</item>
+    </style>
+
+    <style name="Widget.Meal.BackButton" parent="Widget.Material3.Button.IconButton">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:layout_marginStart">-12dp</item>
+        <item name="icon">@drawable/ic_arrow_back</item>
+        <item name="iconTint">@color/ink</item>
+    </style>
+
+    <style name="Widget.Meal.Input" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">@dimen/control_height</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:paddingStart">@dimen/space_12</item>
+        <item name="android:paddingEnd">@dimen/space_12</item>
+        <item name="android:background">@drawable/bg_input</item>
+        <item name="android:textAppearance">@style/TextAppearance.Meal.Body</item>
+        <item name="android:textColorHint">@color/ink_muted</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+
+    <!-- ===================== Text views ===================== -->
+
+    <style name="Widget.Meal.Eyebrow" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAppearance">@style/TextAppearance.Meal.Eyebrow</item>
+    </style>
+
+    <style name="Widget.Meal.Display" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/space_8</item>
+        <item name="android:textAppearance">@style/TextAppearance.Meal.Display</item>
+        <item name="android:lineSpacingMultiplier">0.92</item>
+    </style>
+
+    <style name="Widget.Meal.ScreenTitle" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginStart">@dimen/space_4</item>
+        <item name="android:textAppearance">@style/TextAppearance.Meal.Title</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Widget.Meal.Intro" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/space_8</item>
+        <item name="android:textAppearance">@style/TextAppearance.Meal.Caption</item>
+        <item name="android:lineSpacingExtra">2dp</item>
+    </style>
+
+    <style name="Widget.Meal.Count" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/space_20</item>
+        <item name="android:textAppearance">@style/TextAppearance.Meal.Count</item>
+    </style>
+
+    <style name="Widget.Meal.Status" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/space_12</item>
+        <item name="android:textAppearance">@style/TextAppearance.Meal.Caption</item>
+    </style>
+
+    <style name="Widget.Meal.Details" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/space_20</item>
+        <item name="android:textAppearance">@style/TextAppearance.Meal.Body</item>
+        <item name="android:lineSpacingExtra">6dp</item>
+        <item name="android:autoLink">web</item>
+        <item name="android:textIsSelectable">true</item>
+    </style>
+
+    <style name="Widget.Meal.Divider" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/divider</item>
+        <item name="android:background">@color/line</item>
+    </style>
+
+
+    <!-- ===================== Main menu rows ===================== -->
+
+    <style name="Widget.Meal.MenuRow" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingTop">@dimen/space_20</item>
+        <item name="android:paddingBottom">@dimen/space_20</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="Widget.Meal.MenuNumber" parent="">
+        <item name="android:layout_width">@dimen/menu_number_width</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_gravity">top</item>
+        <item name="android:textAppearance">@style/TextAppearance.Meal.Number</item>
+    </style>
+
+    <style name="Widget.Meal.MenuTitle" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAppearance">@style/TextAppearance.Meal.Item</item>
+    </style>
+
+    <style name="Widget.Meal.MenuDesc" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/space_4</item>
+        <item name="android:textAppearance">@style/TextAppearance.Meal.Caption</item>
+    </style>
+
+    <style name="Widget.Meal.MenuChevron" parent="">
+        <item name="android:layout_width">@dimen/chevron_size</item>
+        <item name="android:layout_height">@dimen/chevron_size</item>
+        <item name="android:layout_marginStart">@dimen/space_12</item>
+        <item name="android:src">@drawable/ic_chevron_right</item>
+        <item name="tint">@color/ink_muted</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+
+    <!-- ===================== Task 4 list rows ===================== -->
+
+    <style name="Widget.Meal.ListItem" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/list_row_height</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">@dimen/space_12</item>
+        <item name="android:paddingEnd">@dimen/space_12</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:textAppearance">@style/TextAppearance.Meal.Item</item>
+        <item name="android:background">@drawable/bg_list_item</item>
+    </style>
+
 </resources>

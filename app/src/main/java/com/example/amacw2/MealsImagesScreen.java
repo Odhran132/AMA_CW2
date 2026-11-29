@@ -80,8 +80,8 @@ public class MealsImagesScreen extends AppCompatActivity
 
         queue = Volley.newRequestQueue(this);                                          // ★ restored
 
-        adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_activated_1,  // ★ restored
-                new ArrayList<>());
+        adapter = new ArrayAdapter<>(this, R.layout.item_meal_title, new ArrayList<>());
+
         titlesList.setAdapter(adapter);                                                // ★ restored
 
         titlesList.setOnItemClickListener((parent, view, position, id) -> selectMeal(position));
