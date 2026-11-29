@@ -1,20 +1,44 @@
 <resources>
-    <string name="app_name">AMA CW2</string>
-    <string name="saved_meals_count">Saved Meals in Room: %1$d</string>
+    <string name="app_name">Meal Finder</string>
 
+    <!-- Main screen -->
+    <string name="main_eyebrow">Meal Finder</string>
+    <string name="main_title">What\'s\ncooking?</string>
+    <string name="main_intro">Look up recipes from TheMealDB, keep the ones you like and find them again later.</string>
+    <string name="saved_meals_count">%1$d meals saved on this device</string>
+    <string name="saved_meals_loading">Counting saved meals…</string>
+
+    <string name="menu_number_1">01</string>
+    <string name="menu_title_1">Search by name</string>
+    <string name="menu_desc_1">Find one meal online by its exact name and save it.</string>
+
+    <string name="menu_number_2">02</string>
+    <string name="menu_title_2">Search saved meals</string>
+    <string name="menu_desc_2">Search your saved meals by name or ingredient.</string>
+
+    <string name="menu_number_3">03</string>
+    <string name="menu_title_3">Browse meals and images</string>
+    <string name="menu_desc_3">See up to five online matches and view their photos.</string>
+
+    <!-- Shared -->
     <string name="btn_search">Search</string>
     <string name="btn_back">Back</string>
     <string name="searching">Searching…</string>
     <string name="meal_image_desc">Meal image</string>
 
-    <string name="title_meal_by_name">Search Meal by Name (API)</string>
-    <string name="hint_meal_name">Exact meal name, e.g. Arrabiata</string>
-    <string name="btn_save_meal">Save Meal to Database</string>
+    <!-- Task 2 -->
+    <string name="title_meal_by_name">Search by name</string>
+    <string name="intro_meal_by_name">Searches TheMealDB online. Enter the full meal name. Capitals and extra spaces don\'t matter.</string>
+    <string name="hint_meal_name">e.g. Spicy Arrabiata Penne</string>
+    <string name="btn_save_meal">Save to my meals</string>
 
-    <string name="title_saved_meals">Search Saved Meals (Room)</string>
-    <string name="hint_saved_search">Part of a meal or ingredient, e.g. pEp</string>
+    <!-- Task 3 -->
+    <string name="title_saved_meals">Saved meals</string>
+    <string name="intro_saved_meals">Searches the meals stored on this device. Type part of a meal or ingredient name.</string>
+    <string name="hint_saved_search">e.g. mush or salt</string>
 
-    <string name="title_meals_images">Browse Meals and Images (API)</string>
-    <string name="hint_meal_title">Part of a meal title, e.g. chicken</string>
+    <!-- Task 4 -->
+    <string name="title_meals_images">Meals and images</string>
+    <string name="hint_meal_title">Part of a title, e.g. chicken</string>
     <string name="tap_title_hint">Tap a title to see its image</string>
 </resources>

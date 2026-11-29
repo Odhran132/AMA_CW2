@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Spacing: an uneven scale on purpose -->
+    <dimen name="space_4">4dp</dimen>
+    <dimen name="space_8">8dp</dimen>
+    <dimen name="space_12">12dp</dimen>
+    <dimen name="space_20">20dp</dimen>
+    <dimen name="space_32">32dp</dimen>
+    <dimen name="space_56">56dp</dimen>
+    <dimen name="page_margin">24dp</dimen>
+
+    <!-- Shapes and sizes -->
+    <dimen name="corner_small">6dp</dimen>
+    <dimen name="control_height">56dp</dimen>
+    <dimen name="list_row_height">52dp</dimen>
+    <dimen name="image_height">200dp</dimen>
+    <dimen name="menu_number_width">48dp</dimen>
+    <dimen name="chevron_size">20dp</dimen>
+    <dimen name="divider">1dp</dimen>
+
+    <!-- Type scale -->
+    <dimen name="text_display">40sp</dimen>
+    <dimen name="text_title">26sp</dimen>
+    <dimen name="text_number">22sp</dimen>
+    <dimen name="text_item">18sp</dimen>
+    <dimen name="text_body">16sp</dimen>
+    <dimen name="text_button">15sp</dimen>
+    <dimen name="text_caption">14sp</dimen>
+    <dimen name="text_eyebrow">12sp</dimen>
+</resources>
