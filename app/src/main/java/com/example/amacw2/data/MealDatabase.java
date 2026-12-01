@@ -5,28 +5,28 @@ import android.content.Context;
 import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
-
-@Database(entities = {MealEntity.class}, version = 1, exportSchema = false)
+                                                                                                    //Database class being the main access point to the data
+@Database(entities = {MealEntity.class}, version = 1, exportSchema = false)                         //Entities being the tables it contains / schema being false meaning not to a schema JSON file into the project
 public abstract class MealDatabase extends RoomDatabase
 {
     private static final String DB_NAME = "Meals";
-    private static MealDatabase instance;
+    private static MealDatabase instance;                                                           //the single shared instance - static so every screen uses the same one
 
-    public static synchronized MealDatabase getInstance(Context context)
+    public static synchronized MealDatabase getInstance(Context context)                            //Returns the one database instance, creation upon the first time its asked for
     {
-        if (instance == null)
+        if (instance == null)                                                                       //first call only
         {
             instance = Room.databaseBuilder(context.getApplicationContext(),
                             MealDatabase.class, DB_NAME)
                     .fallbackToDestructiveMigration()
                     .build();
         }
-        return instance;
+        return instance;                                                                            //every later call returns the existing instance
     }
 
-    public abstract MealDao mealDao();
+    public abstract MealDao mealDao();                                                              //Abstract method with 0 arguments returning the DAO - Room generates the code for it
 
-    public static int seedInitialMeals(MealDao dao)
+    public static int seedInitialMeals(MealDao dao)                                                 //inserts the 2 meals from the spec (task 1)
     {
         MealEntity sweetAndSourPork = new MealEntity(
                 "Sweet and Sour Pork", "Pork", "Chinese",
@@ -45,7 +45,7 @@ public abstract class MealDatabase extends RoomDatabase
         int inserted = 0;
         if (dao.insertMeal(sweetAndSourPork) != -1) inserted++;
         if (dao.insertMeal(chickenMarengo) != -1) inserted++;
-        return inserted;
+        return inserted;                                                                            //logged within MainActivity
     }
 }
 
