@@ -20,16 +20,16 @@ import java.util.List;
 
 public final class MealApi
 {
-    public static final String SEARCH_URL = "https://www.themealdb.com/api/json/v1/1/search.php?s=";
-    public static final int MAX_RESULTS = 5;
+    public static final String SEARCH_URL = "https://www.themealdb.com/api/json/v1/1/search.php?s="; //Meal API "search by name" endpoint
+    public static final int MAX_RESULTS = 5;                                                        //show at most 5 titles (Task 4 limit)
 
-    private static final String VALID_PATTERN = "[\\p{L}0-9 '&,.()\\-]+";
+    private static final String VALID_PATTERN = "[\\p{L}0-9 '&,.()\\-]+";                           //allowed characters for input
 
-    private MealApi()
+    private MealApi()                                                                               //Private constructor, stops "new MealAPI()" as everything is static
     {
     }
 
-    public static String validateInput(String raw, String what)
+    public static String validateInput(String raw, String what)                                     //input validation for all 3 screens
     {
         if (raw == null || raw.trim().isEmpty())
         {
@@ -42,18 +42,18 @@ public final class MealApi
         return null;
     }
 
-    public static boolean isExactMatch(String apiName, String userInput)
+    public static boolean isExactMatch(String apiName, String userInput)                            //Task 2 matching rule, same name ignoring case and trailing whitespace
     {
         if (apiName == null || userInput == null) return false;
         return apiName.trim().equalsIgnoreCase(userInput.trim());
     }
 
 
-    public static String buildSearchUrl(String query)
+    public static String buildSearchUrl(String query)                                               //Builds the full request URL
     {
         try
         {
-            return SEARCH_URL + URLEncoder.encode(query.trim(), "UTF-8");
+            return SEARCH_URL + URLEncoder.encode(query.trim(), "UTF-8");                      //Encode so spaces/& (etc). don't break the URL
         }
         catch (UnsupportedEncodingException e)
         {
@@ -62,18 +62,18 @@ public final class MealApi
     }
 
 
-    public static JSONArray getMealsArray(String response) throws JSONException
+    public static JSONArray getMealsArray(String response) throws JSONException                     //Gets the "meals" JSON array out of the API response
     {
-        JSONObject root = new JSONObject(response);
-        if (root.isNull("meals"))
+        JSONObject root = new JSONObject(response);                                                 //turns the response text into a JSON object
+        if (root.isNull("meals"))                                                             //no results
         {
             return null;
         }
-        return root.getJSONArray("meals");
+        return root.getJSONArray("meals");                                                    //returns the array of meal objects
     }
 
 
-    public static MealEntity parseMeal(JSONObject meal)
+    public static MealEntity parseMeal(JSONObject meal)                                             //Turns one meal JSON object into a MealEntity
     {
         return new MealEntity(
                 text(meal, "strMeal"),
@@ -88,24 +88,24 @@ public final class MealApi
                 text(meal, "strIngredient4"));
     }
 
-    public static MealEntity findExactMatch(String response, String userInput) throws JSONException
+    public static MealEntity findExactMatch(String response, String userInput) throws JSONException //the API's ?s= search is a partial search
     {
         JSONArray meals = getMealsArray(response);
-        if (meals == null) return null;
+        if (meals == null) return null;                                                             //API found nothing
 
-        for (int i = 0; i < meals.length(); i++)
+        for (int i = 0; i < meals.length(); i++)                                                    //loop the JSON array
         {
             JSONObject meal = meals.getJSONObject(i);
             if (isExactMatch(meal.optString("strMeal"), userInput))
             {
-                return parseMeal(meal);
+                return parseMeal(meal);                                                             //converts and returns the exact meal found
             }
         }
-        return null;
+        return null;                                                                                //partial matches treated as not found
     }
 
 
-    public static ArrayList<MealEntity> parseFirstMeals(String response, int max) throws JSONException
+    public static ArrayList<MealEntity> parseFirstMeals(String response, int max) throws JSONException //returns up to "max" meals in the order the API gave them
     {
         ArrayList<MealEntity> result = new ArrayList<>();
         JSONArray meals = getMealsArray(response);
@@ -119,14 +119,14 @@ public final class MealApi
         return result;
     }
 
-    public static int countMeals(String response) throws JSONException
+    public static int countMeals(String response) throws JSONException                              //how many meals the API returned in total (for "Showing the first 5 of 12")
     {
         JSONArray meals = getMealsArray(response);
         return meals == null ? 0 : meals.length();
     }
 
 
-    static String text(JSONObject obj, String key)
+    static String text(JSONObject obj, String key)                                                  //Safely reads a text field from a json object
     {
         if (obj.isNull(key)) return null;
         String value = obj.optString(key, "").trim();
@@ -134,7 +134,7 @@ public final class MealApi
     }
 
 
-    public static String describeError(VolleyError error)
+    public static String describeError(VolleyError error)                                           //converts a volley error into a message (Task 5)
     {
         if (error instanceof NoConnectionError)
         {
@@ -164,7 +164,7 @@ public final class MealApi
         return "Something went wrong contacting the meal server.";
     }
 
-    public static List<String> namesOf(List<MealEntity> meals)
+    public static List<String> namesOf(List<MealEntity> meals)                                      //Pulls just the names out of a list of meals, the titles for the ListView
     {
         List<String> names = new ArrayList<>();
         for (MealEntity m : meals) names.add(m.getMealName());
