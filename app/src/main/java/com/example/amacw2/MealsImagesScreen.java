@@ -115,11 +115,6 @@ public class MealsImagesScreen extends AppCompatActivity
                     selectMeal(selected);                                                           //re-highlight it and reload its image
                 }
             }
-
-            if (savedInstanceState.getBoolean(KEY_LOADING))                                         //a search was in progress during rotation - run again
-            {
-                searchMeals();
-            }
         }
     }
 
