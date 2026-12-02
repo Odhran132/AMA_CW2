@@ -16,6 +16,7 @@ import org.junit.runner.RunWith;
 
 import java.util.List;
 
+// INSTRUMENTATION TESTS - they test the DAO: duplicate prevention (Task 1) and the substring search (Task 3).
 @RunWith(AndroidJUnit4.class)
 public class MealDaoTest
 {
@@ -23,8 +24,8 @@ public class MealDaoTest
     private MealDao dao;
 
     @Before
-    public void createDb()
-    {
+    public void createDb()                                                                          //ensures for EVERY test: create a brand new, empty database in memory
+    {                                                                                               //ensure the tests don't affect each other or the real apps data
         Context context = ApplicationProvider.getApplicationContext();
         db = Room.inMemoryDatabaseBuilder(context, MealDatabase.class)
                 .allowMainThreadQueries()
@@ -33,21 +34,21 @@ public class MealDaoTest
     }
 
     @After
-    public void closeDb()
+    public void closeDb()                                                                           //after every test - close the database
     {
         db.close();
     }
 
     @Test
-    public void seedingTwice_doesNotCreateDuplicates()
-    {
+    public void seedingTwice_doesNotCreateDuplicates()                                              //test - 1st seed inserts 2, 2nd seed inserts 0, table still has 2
+    {                                                                                               // = no duplicates on restart
         assertEquals(2, MealDatabase.seedInitialMeals(dao));
         assertEquals(0, MealDatabase.seedInitialMeals(dao));
         assertEquals(2, dao.getMealCount());
     }
 
     @Test
-    public void savingSameApiMealTwice_isIgnored()
+    public void savingSameApiMealTwice_isIgnored()                                                  //test - saving the same API meal twice = 1st gives a row id (>0), 2nd gives -1, only 1 row
     {
         MealEntity m = new MealEntity("Arrabiata", "Vegetarian", "Italian", null, null, null,
                 "penne", "olive oil", "garlic", "tomatoes");
@@ -57,8 +58,8 @@ public class MealDaoTest
     }
 
     @Test
-    public void search_matchesIngredientSubstring_caseInsensitive()
-    {
+    public void search_matchesIngredientSubstring_caseInsensitive()                                 //test - "pEp" (mixed case) finds the meal with "red pepper" as an ingredient
+    {                                                                                               //the specs example
         MealDatabase.seedInitialMeals(dao);
         dao.insertMeal(new MealEntity("Pepper Steak", "Beef", "American", null, null, null,
                 "Beef", "red pepper", "Onion", "Salt"));
@@ -69,7 +70,7 @@ public class MealDaoTest
     }
 
     @Test
-    public void search_matchesMealNameSubstring()
+    public void search_matchesMealNameSubstring()                                                   //test - "MARENGO" (upper case) finds "Chicken Marengo" by its name
     {
         MealDatabase.seedInitialMeals(dao);
         List<MealEntity> results = dao.searchByNameOrIngredient("MARENGO");
@@ -78,15 +79,15 @@ public class MealDaoTest
     }
 
     @Test
-    public void search_eachMatchingMealReturnedOnce()
-    {
+    public void search_eachMatchingMealReturnedOnce()                                               //test - a meal is returned only once even if the term could match more than one column
+    {                                                                                               //("chicken" is in Chicken Marengo's name AND its ingredient "Chicken Legs")
         MealDatabase.seedInitialMeals(dao);
         assertEquals(1, dao.searchByNameOrIngredient("salt").size());
         assertEquals(1, dao.searchByNameOrIngredient("chicken").size());
     }
 
     @Test
-    public void search_noMatch_returnsEmptyList()
+    public void search_noMatch_returnsEmptyList()                                                   //test - nothing matches "zzzz" = empty list
     {
         MealDatabase.seedInitialMeals(dao);
         assertTrue(dao.searchByNameOrIngredient("zzzz").isEmpty());
