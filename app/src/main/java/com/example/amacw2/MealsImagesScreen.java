@@ -134,6 +134,16 @@ public class MealsImagesScreen extends AppCompatActivity
     }
 
     @Override
+    protected void onRestoreInstanceState(@NonNull Bundle savedInstanceState)                       //runs after onStart, once the EditText has its text back
+    {
+        super.onRestoreInstanceState(savedInstanceState);
+        if (savedInstanceState.getBoolean(KEY_LOADING))                                             //a search was running when rotated - run it again
+        {
+            searchMeals();
+        }
+    }
+
+    @Override
     protected void onStop()                                                                         //leaving or rotating = cancel pending search and image requests
     {
         super.onStop();
@@ -172,7 +182,7 @@ public class MealsImagesScreen extends AppCompatActivity
                         Log.d(TAG, "\"" + query + "\": API returned " + total
                                 + ", showing " + firstFive.size());
 
-                        if (firstFive.isEmpty())                                                    //API returned
+                        if (firstFive.isEmpty())                                                    //API returned no meals
                         {
                             statusTxt.setText("No meals found with \"" + query + "\" in the title.");
                         }
@@ -235,9 +245,9 @@ public class MealsImagesScreen extends AppCompatActivity
 
         ImageRequest imageRequest = new ImageRequest(url,                                           //Volley image request
                 (Bitmap bitmap) -> mealImg.setImageBitmap(bitmap),                                  //success - show it
-                0, 0,
+                0, 0,                                                                     //no size limit
                 ImageView.ScaleType.FIT_CENTER,
-                Bitmap.Config.RGB_565,                                                              //no size limit
+                Bitmap.Config.RGB_565,                                                              //colour format
                 error ->                                                                            //failure
                 {
                     Log.e(TAG, "Image failed for " + meal.getMealName(), error);

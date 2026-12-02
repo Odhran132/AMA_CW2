@@ -87,11 +87,6 @@ public class MealByNameScreen extends AppCompatActivity
             {
                 showMeal(saved);                                                                    //redraw details, images and save button
             }
-
-            if (savedInstanceState.getBoolean(KEY_LOADING))                                         //runs search again if the search was running when rotated
-            {
-                searchMeal();
-            }
         }
     }
 
@@ -102,6 +97,16 @@ public class MealByNameScreen extends AppCompatActivity
         outState.putSerializable(KEY_MEAL, currentMeal);
         outState.putString(KEY_STATUS, statusTxt.getText().toString());
         outState.putBoolean(KEY_LOADING, loading);
+    }
+
+    @Override
+    protected void onRestoreInstanceState(@NonNull Bundle savedInstanceState)                       //runs after onStart, once the EditText has its text back
+    {
+        super.onRestoreInstanceState(savedInstanceState);
+        if (savedInstanceState.getBoolean(KEY_LOADING))                                             //a search was running when rotated - run it again
+        {
+            searchMeal();
+        }
     }
 
     @Override
@@ -144,7 +149,7 @@ public class MealByNameScreen extends AppCompatActivity
                             statusTxt.setText("No meal called \"" + query + "\" was found. "
                                     + "Check the spelling and enter the full meal name.");
                         }
-                        else                                                                        //no exact match found
+                        else                                                                        //branch runs when a meal is found
                         {
                             statusTxt.setText("Meal found:");
                             showMeal(meal);
